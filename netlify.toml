@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Backend'ni Netlify orqali proksi qilish: cookie'lar "first-party" bo'ladi (Safari/Chrome bloklamaydi).
+# YOUR-RENDER-APP ni o'zingizning Render servis nomingizga almashtiring va VITE_API_URL=/api qiling.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-RENDER-APP.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
